@@ -3,10 +3,12 @@ import emailjs from "@emailjs/browser";
 
 import TitleHeader from "../components/TitleHeader";
 import ContactExperience from "../components/models/contact/ContactExperience";
+import { personalInfo } from "../constants";
 
 const Contact = () => {
   const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -20,7 +22,8 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true); // Show loading state
+    setLoading(true);
+    setStatusMessage("");
 
     try {
       await emailjs.sendForm(
@@ -30,12 +33,16 @@ const Contact = () => {
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
       );
 
-      // Reset form and stop loading
       setForm({ name: "", email: "", message: "" });
+      setStatusMessage("Message sent successfully! I'll get back to you soon.");
     } catch (error) {
-      console.error("EmailJS Error:", error); // Optional: show toast
+      console.error("EmailJS Error:", error);
+      setStatusMessage(
+        "Unable to send via form right now — please email me directly at " +
+          personalInfo.email
+      );
     } finally {
-      setLoading(false); // Always stop loading, even on error
+      setLoading(false);
     }
   };
 
@@ -46,7 +53,39 @@ const Contact = () => {
           title="Get in Touch – Let’s Connect"
           sub="💬 Have questions or ideas? Let’s talk! 🚀"
         />
-        <div className="grid-12-cols mt-16">
+
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a
+            href={`mailto:${personalInfo.email}`}
+            className="card-border rounded-xl p-5 hover:border-white/30 transition-colors"
+          >
+            <p className="text-xs uppercase tracking-wider text-white-50">
+              Email
+            </p>
+            <p className="text-white font-medium mt-1 break-all">
+              {personalInfo.email}
+            </p>
+          </a>
+          <a
+            href={`tel:${personalInfo.phone.replace(/[^+\d]/g, "")}`}
+            className="card-border rounded-xl p-5 hover:border-white/30 transition-colors"
+          >
+            <p className="text-xs uppercase tracking-wider text-white-50">
+              Phone
+            </p>
+            <p className="text-white font-medium mt-1">{personalInfo.phone}</p>
+          </a>
+          <div className="card-border rounded-xl p-5">
+            <p className="text-xs uppercase tracking-wider text-white-50">
+              Location
+            </p>
+            <p className="text-white font-medium mt-1">
+              {personalInfo.location}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid-12-cols mt-10">
           <div className="xl:col-span-5">
             <div className="flex-center card-border rounded-xl p-10">
               <form
@@ -104,6 +143,9 @@ const Contact = () => {
                     </div>
                   </div>
                 </button>
+                {statusMessage && (
+                  <p className="text-sm text-white-50">{statusMessage}</p>
+                )}
               </form>
             </div>
           </div>

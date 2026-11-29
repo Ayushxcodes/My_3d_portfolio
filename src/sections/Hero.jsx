@@ -50,8 +50,10 @@ const Hero = () => {
               <h1>that Deliver Results</h1>
             </div>
 
-            <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi, I’m Ayush Pandey, A Full-Stack Developer
+            <p className="text-white-50 md:text-xl relative z-10 pointer-events-none max-w-2xl">
+              Hi, I’m Ayush Pandey — a Full-Stack Developer from Indore, India,
+              building scalable web apps with React, Next.js, TypeScript,
+              Node.js &amp; AI workflows.
             </p>
 
             <Button

@@ -3,7 +3,7 @@ import gsap from "gsap";
 
 import TitleHeader from "../components/TitleHeader";
 import TechIconCardExperience from "../components/models/tech_logos/TechIconCardExperience";
-import { techStackIcons } from "../constants";
+import { techStackIcons, technicalSkills } from "../constants";
 // import { techStackImgs } from "../constants";
 
 const TechStack = () => {
@@ -88,6 +88,30 @@ const TechStack = () => {
               </div>
             </div>
           ))} */}
+        </div>
+
+        {/* Categorized Technical Skills from Resume */}
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {technicalSkills.map((group) => (
+            <div
+              key={group.category}
+              className="card-border rounded-xl p-6 flex flex-col gap-4"
+            >
+              <h3 className="text-xl font-semibold text-white">
+                {group.category}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1.5 text-sm rounded-lg bg-black-200 border border-black-50 text-white-50"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
